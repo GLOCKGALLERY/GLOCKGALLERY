@@ -1,0 +1,23 @@
+/* --- BOTÓN DE COMPRA/DISCORD CENTRADO --- */
+.btn-order {
+    display: flex;            /* Cambiado de block a flex para centrar contenido */
+    align-items: center;      /* Centra el texto verticalmente */
+    justify-content: center;   /* Centra el texto horizontalmente */
+    width: 80%;               /* Ancho del botón (ajusta si lo quieres más largo) */
+    margin: 20px auto 0;      /* El 'auto' en los lados centra el bloque del botón */
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Cinzel';
+    font-size: 0.75rem;
+    transition: 0.4s;
+    box-sizing: border-box;   /* Asegura que el padding no rompa el ancho */
+}
+
+.weapon-card:hover .btn-order {
+    background: var(--gold);
+    color: #000;
+}

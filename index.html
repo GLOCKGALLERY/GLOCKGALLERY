@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOCK GALLERY | Fivem</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <script src="in.js"></script>
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #050505;
+            --glass: rgba(3, 3, 3, 0.98);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--dark);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- CAPAS DE FONDO --- */
+        #smokeCanvas, #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #smokeCanvas { opacity: 0.3; filter: blur(8px); }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 35px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            color: var(--gold);
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .menu-trigger {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 30px;
+            font-family: 'Cinzel';
+            cursor: pointer;
+            letter-spacing: 4px;
+            font-size: 0.7rem;
+            transition: 0.5s;
+        }
+
+        .menu-trigger:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+        }
+
+        /* --- MENÚ VIP --- */
+        .full-menu {
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            z-index: 3000;
+            transition: 1s cubic-bezier(0.85, 0, 0.15, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .full-menu.active { top: 0; }
+
+        .close-btn {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 3001;
+            opacity: 0;
+            transform: rotate(-45deg);
+            transition: 0.8s;
+        }
+
+        .full-menu.active .close-btn {
+            opacity: 1;
+            transform: rotate(0deg);
+            transition-delay: 0.7s;
+        }
+
+        .close-btn::before, .close-btn::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .close-btn::before { transform: rotate(45deg); }
+        .close-btn::after { transform: rotate(-45deg); }
+
+        .menu-links { list-style: none; padding: 0; text-align: center; }
+        .menu-links li { margin: 45px 0; overflow: hidden; }
+        .menu-links a {
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Cinzel';
+            font-size: 2.2rem;
+            letter-spacing: 15px;
+            display: block;
+            transition: 0.6s;
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .full-menu.active .menu-links a { opacity: 1; transform: translateY(0); }
+        .menu-links a:hover { color: var(--gold); letter-spacing: 25px; }
+
+        /* --- HERO --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- TEXTO BIENVENIDO AMARILLO --- */
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5.5rem;
+            margin: 0;
+            background: linear-gradient(to bottom, var(--gold), #8a6d3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 10px;
+            filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.2));
+        }
+
+        .gold-line {
+            width: 80px;
+            height: 1px;
+            background: var(--gold);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="smokeCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav>
+        <div class="logo">GLOCK GALLERY</div>
+        <button class="menu-trigger" onclick="toggleMenu()">COLLECTIONS</button>
+    </nav>
+
+    <div class="full-menu" id="fullMenu">
+        <div class="close-btn" onclick="toggleMenu()"></div>
+        <ul class="menu-links">
+            <li><a href="armas.html">ARMAMENTO</a></li>
+            <li><a href="Citizen.html">CITIZEN</a></li>
+              <li><a href="https://discord.gg/rtusS2hk" target="_blank">CONTACTO</a></li>
+            <li><a href="https://discord.gg/rtusS2hk" target="_blank" style="color: var(--gold);">DISCORD</a></li>
+        </ul>
+    </div>
+
+    <header>
+        <p style="letter-spacing: 12px; color: var(--gold); font-size: 0.7rem; margin-bottom: 10px;">DESDE 2026</p>
+        <h1 id="typed-text"></h1>
+        <div class="gold-line"></div>
+        <p style="max-width: 500px; color: #555; font-size: 0.8rem; line-height: 2.2; letter-spacing: 2px;">
+            "Acceso exclusivo. Calidad inigualable."
+        </p>
+    </header>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('fullMenu').classList.toggle('active');
+        }
+
+        const titleText = "BIENVENIDO";
+        let charIndex = 0;
+        function writeTitle() {
+            if (charIndex < titleText.length) {
+                document.getElementById("typed-text").innerHTML += titleText.charAt(charIndex);
+                charIndex++;
+                setTimeout(writeTitle, 200);
+            }
+        }
+        window.onload = writeTitle;
+
+        // MOTOR VISUAL
+        const pCanvas = document.getElementById('particleCanvas'), pCtx = pCanvas.getContext('2d');
+        const sCanvas = document.getElementById('smokeCanvas'), sCtx = sCanvas.getContext('2d');
+        let particles = [], smokeArr = [];
+
+        function init() {
+            pCanvas.width = sCanvas.width = window.innerWidth;
+            pCanvas.height = sCanvas.height = window.innerHeight;
+            particles = Array.from({length: 90}, () => ({
+                x: Math.random()*pCanvas.width, y: Math.random()*pCanvas.height,
+                vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5
+            }));
+            smokeArr = Array.from({length: 25}, () => ({
+                x: Math.random()*sCanvas.width, y: sCanvas.height+100,
+                size: Math.random()*150+100, opacity: Math.random()*0.2
+            }));
+        }
+
+        function animate() {
+            pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+            sCtx.clearRect(0,0,sCanvas.width,sCanvas.height);
+
+            smokeArr.forEach(s => {
+                s.y -= 0.4; s.opacity -= 0.0005;
+                if(s.opacity <= 0) { s.y = sCanvas.height+100; s.opacity = Math.random()*0.2; }
+                let g = sCtx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.size);
+                g.addColorStop(0,`rgba(255,255,255,${s.opacity})`); g.addColorStop(1,'transparent');
+                sCtx.fillStyle = g; sCtx.beginPath(); sCtx.arc(s.x,s.y,s.size,0,Math.PI*2); sCtx.fill();
+            });
+
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if(p.x<0||p.x>pCanvas.width) p.vx*=-1;
+                if(p.y<0||p.y>pCanvas.height) p.vy*=-1;
+                pCtx.fillStyle = '#c5a059'; pCtx.beginPath(); pCtx.arc(p.x,p.y,1.5,0,Math.PI*2); pCtx.fill();
+                for (let j = i+1; j < particles.length; j++) {
+                    let dx = p.x-particles[j].x, dy = p.y-particles[j].y, d = Math.sqrt(dx*dx+dy*dy);
+                    if (d < 110) {
+                        pCtx.strokeStyle = `rgba(197, 160, 89, ${1-d/110})`;
+                        pCtx.lineWidth = 0.5; pCtx.beginPath(); pCtx.moveTo(p.x,p.y); pCtx.lineTo(particles[j].x,particles[j].y); pCtx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.onresize = init;
+        init(); animate();
+    </script>
+</body>
+</html>

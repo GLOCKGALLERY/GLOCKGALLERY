@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOCK GALLERY | Private Arsenal Stock</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="ver.css">
+    <style>
+        :root {
+            --gold: #d4af37; 
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --dark: #050505;
+            --card-bg: #0d0d0d;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--dark);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .back-link {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover { color: #fff; }
+
+        /* --- TÍTULO DE SECCIÓN --- */
+        .catalog-header {
+            padding: 150px 10% 50px;
+            text-align: left;
+        }
+
+        .catalog-header h1 {
+            font-family: 'Cinzel';
+            font-size: 3rem;
+            margin: 0;
+            color: #fff;
+        }
+
+        .catalog-header p {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* --- CUADRÍCULA DE ARMAS --- */
+        .inventory {
+            padding: 0 10% 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .weapon-card {
+            background: var(--card-bg);
+            border: 1px solid #1a1a1a;
+            position: relative;
+            transition: 0.5s ease;
+            overflow: hidden;
+        }
+
+        .weapon-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .weapon-img {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .weapon-img img {
+            width: 90%;
+            transition: 0.6s ease;
+        }
+
+        .weapon-card:hover .weapon-img img {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .weapon-info {
+            padding: 25px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .weapon-info h3 {
+            font-family: 'Cinzel';
+            margin: 0;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .weapon-info .specs {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.7rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            display: block;
+            margin-top: 15px;
+            color: var(--gold);
+            font-weight: bold;
+            font-family: 'Cinzel';
+        }
+
+        /* --- BOTÓN DE COMPRA/DISCORD --- */
+        .btn-order {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Cinzel';
+            font-size: 0.8rem;
+            margin-top: 20px;
+            transition: 0.4s;
+        }
+
+        .weapon-card:hover .btn-order {
+            background: var(--gold);
+            color: #000;
+        }
+
+        footer {
+            padding: 60px;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            color: #333;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">GLOCK GALLERY</a>
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+    </nav>
+
+    <div class="catalog-header">
+        <p>INVENTARIO DISPONIBLE</p>
+        <h1>MÁS SKIN EN DISCORD</h1>
+    </div>
+
+    <section class="inventory">
+
+        <!-- ARMA 1 -->
+        <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="bate1.jpeg" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>BATE | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+
+        <!-- ARMA 2 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="bate2.jpeg" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>BATE | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+
+        <!-- ARMA 3 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="bate4.jpeg" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>BATE | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+          <!-- ARMA 4 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="image.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>MACHETE | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+<!-- ARMA 5 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="TASER.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>TASER | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 6 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="MOLO.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>MOLOTOV | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 7 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="PIPA.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>PISTOLA | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+<!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="PIPA2.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>PISTOLA | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 9 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="50.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>PISTOLA.50 | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+   <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="501.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>PISTOLA.50 | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="SMG.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>SMG | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="SMG1.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>SMG | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+<!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="AK.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>AK | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="AK1.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>AK | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="CARABINA.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>CARABINA | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="CARABINA1.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>CARABINA | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+        <!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="TAMBOR.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>TAMBOR | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+<!-- ARMA 8 -->
+      <div class="weapon-card">
+            <div class="weapon-img">
+                <!-- SUSTITUYE ESTA URL POR TU FOTO DE ARMA -->
+                <img src="TAMBOR1.webp" alt="Glock Gold">
+            </div>
+            <div class="weapon-info">
+                <h3>TAMBOR | LUXURY GOLD</h3>
+                <div class="specs">
+                    <span>Textura: 4K</span>
+                    <span>Optimización: Ultra</span>
+                </div>
+                <span class="price"></span>
+                <a href="https://discord.gg/WtfgnF87" class="btn-order">ver en Discord</a>
+            </div>
+        </div>
+
+
+
+    </section>
+
+    <footer>
+        &copy; GLOCK GALLERY PRIVATE COLLECTION. ACCESO RESTRINGIDO.
+    </footer>
+
+</body>
+</html>
